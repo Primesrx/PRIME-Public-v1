@@ -1,0 +1,24 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+out/
+build/
+
+# Local AI runtime & weights (host large binaries on GitHub Releases, never in git)
+local-ai/
+*.gguf
+*.exe
+*.dll
+*.blockmap
+
+# Secrets, env & local user data
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

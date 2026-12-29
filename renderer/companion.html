@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>PRIME</title>
+  <link rel="stylesheet" href="./styles/companion.css">
+  <script src="./js/companion.js" defer></script>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <section class="bubble" id="bubble" hidden aria-label="PRIME Companion">
+      <div class="frost-corner frost-tl" aria-hidden="true"></div>
+      <div class="frost-corner frost-bl" aria-hidden="true"></div>
+
+      <audio id="engine-audio" src="../assets/audio/engine-start.ogg" preload="auto"></audio>
+      <audio id="tts-audio" preload="none"></audio>
+
+      <!-- Precision Speedometer / Tachometer Push-to-Start Ignition -->
+      <div class="ignition-overlay" id="ignition-overlay" hidden aria-label="Start PRIME Alpha">
+        <div class="ign-card">
+          <div class="ign-top-row">
+            <span class="ign-eyebrow">PRIME · ALPHA V12</span>
+            <span class="ign-gear" id="ign-gear">P · STANDBY</span>
+          </div>
+
+          <div class="ign-dial" id="ign-dial">
+            <svg class="ign-speedo" viewBox="0 0 240 240" aria-hidden="true">
+              <defs>
+                <linearGradient id="speedo-grad" gradientUnits="userSpaceOnUse" x1="200" y1="190" x2="40" y2="190">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="52%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#ef4444"/>
+                </linearGradient>
+              </defs>
+              <circle class="sp-bezel" cx="120" cy="120" r="110" />
+              <g transform="rotate(135 120 120)">
+                <circle class="tach-track" cx="120" cy="120" r="101" />
+                <circle class="tach-arc" id="ign-tach-arc" cx="120" cy="120" r="101" />
+                <circle class="sp-redline" cx="120" cy="120" r="101" />
+              </g>
+              <g class="sp-ticks" id="sp-ticks"></g>
+              <g class="sp-nums" id="sp-nums"></g>
+              <g class="sp-needle-wrap" id="ign-needle">
+                <polygon class="sp-needle" points="120,26 116.5,120 123.5,120" />
+              </g>
+            </svg>
+
+            <button class="ign-btn ign-btn-photo" id="btn-engine-start" type="button" aria-label="Start PRIME Alpha">
+              <img class="ign-photo" src="../assets/branding/engine-start-button.jpg" alt="ENGINE START STOP" draggable="false">
+              <span class="ign-photo-led" id="ign-led" aria-hidden="true"></span>
+              <span class="ign-sr" id="ign-main-lbl">START</span>
+            </button>
+          </div>
+
+          <div class="ign-readout">
+            <div class="ign-rpm-box">
+              <strong id="ign-rpm-val">0</strong>
+              <span>RPM</span>
+            </div>
+            <div class="ign-div" aria-hidden="true"></div>
+            <div class="ign-model-col">
+              <div class="ign-status" id="ign-status">Tap to fire up PRIME Alpha</div>
+              <div class="ign-model" id="ign-model">PRIME Alpha · Local Offline</div>
+            </div>
+          </div>
+
+          <button class="ign-skip" id="btn-ign-skip" type="button">Skip — use notes &amp; shortcuts</button>
+        </div>
+      </div>
+
+      <header class="bubble-head">
+        <span class="flake-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1M12 5.2l-2-2M12 5.2l2-2M12 18.8l-2 2M12 18.8l2 2M5.2 12l-2-2M5.2 12l-2 2M18.8 12l2-2M18.8 12l2 2"/></svg>
+        </span>
+        <div class="b-tabs">
+          <button class="b-tab active" data-tab="ai" type="button">Ask</button>
+          <button class="b-tab" data-tab="notes" type="button">Notes</button>
+        </div>
+        <div class="b-head-actions">
+          <button class="b-icon-btn" id="btn-collapse" type="button" title="Close" aria-label="Close">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ASK VIEW -->
+      <div class="b-view" id="view-ai">
+        <div class="voice-bar" id="voice-bar" hidden>
+          <span class="v-dot"></span>
+          <span id="voice-status">Listening…</span>
+          <button class="b-mini-btn" id="btn-voice-stop" type="button">Stop</button>
+        </div>
+
+        <div class="b-output-wrap" id="output-wrap">
+          <div class="snow-layer" aria-hidden="true">
+            <span class="sf sf1"></span><span class="sf sf2"></span><span class="sf sf3"></span>
+            <span class="sf sf4"></span><span class="sf sf5"></span><span class="sf sf6"></span>
+            <span class="sf sf7"></span><span class="sf sf8"></span>
+          </div>
+          <div class="b-output" id="ai-output">
+            <div class="b-empty">Hi! I'm <strong>PRIME v1.0</strong> powered by <strong>PRIME Alpha</strong>. Ask me anything, take quick notes, or say <em>"battery"</em>, <em>"time"</em>, <em>"mute"</em>, or <em>"open chrome"</em>.</div>
+          </div>
+        </div>
+
+        <form class="b-form" id="ai-form">
+          <button class="b-mic-btn" id="btn-mic" type="button" title="Voice Command (Ctrl+Shift+V)" aria-label="Voice">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6.6" y="2.4" width="4.8" height="8" rx="2.4"/><path d="M4.2 9.2a4.8 4.8 0 0 0 9.6 0M9 14v2"/></svg>
+          </button>
+          <input class="b-input" id="ai-input" type="text" placeholder="Ask PRIME Alpha…" autocomplete="off">
+          <button class="b-send-btn" id="btn-send" type="submit">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 14 2.5 10.2 13.5 7.4 9.2 2 7.5z"/></svg>
+            <span>Go</span>
+          </button>
+        </form>
+
+        <div class="b-chips">
+          <button class="b-chip" data-cmd="open chrome" type="button">Chrome</button>
+          <button class="b-chip" data-cmd="battery" type="button">Battery</button>
+          <button class="b-chip" data-cmd="time" type="button">Time</button>
+          <button class="b-chip" data-cmd="mute" type="button">Mute</button>
+        </div>
+      </div>
+
+      <!-- NOTES VIEW -->
+      <div class="b-view" id="view-notes" hidden>
+        <form class="b-form" id="note-form">
+          <input class="b-input" id="note-input" type="text" placeholder="Quick note…" maxlength="2000" autocomplete="off">
+          <button class="b-send-btn" type="submit">Add</button>
+        </form>
+        <div class="b-list" id="notes-list"></div>
+      </div>
+
+      <footer class="b-foot">
+        <span class="status-pill"><span class="s-dot" id="ai-dot"></span><span id="ai-runtime-status">PRIME Alpha · Stopped</span></span>
+        <div class="b-foot-links">
+          <button class="b-link" id="btn-start-ai" type="button">Ignition</button>
+          <button class="b-link speak-link" id="btn-speak-last" type="button">
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7v0M4.5 4.5v5M7 2.5v9M9.5 4.8v4.4M12 6.2v1.6"/></svg>
+            <span>Speak</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <div class="mascot-wrap" id="mascot-wrap" title="Click to talk · Drag to move">
+      <div class="mascot-body" id="mascot-body">
+        <img class="mascot-img" src="../assets/branding/prime-companion-body.png" alt="PRIME Companion" draggable="false">
+        <div class="eye eye-left" id="eye-left"><div class="pupil" id="pupil-left"></div></div>
+        <div class="eye eye-right" id="eye-right"><div class="pupil" id="pupil-right"></div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="description" content="PRIME v1.0 — A lightweight local Windows desktop AI companion powered by PRIME Alpha. Private, fast, and built to run directly on your PC.">
+  <title>PRIME v1.0 — Local Desktop AI Companion</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/prime-icon-32.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="PRIME Home">
+        <img class="brand-mark mark-dark" src="./assets/brand/prime-symbol-light.svg" alt="" width="28" height="28">
+        <img class="brand-mark mark-light" src="./assets/brand/prime-symbol-dark.svg" alt="" width="28" height="28">
+        <span class="brand-word">PRIME</span>
+        <span class="brand-tag">v1.0</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#ignition">Ignition</a>
+        <a href="#showcase">Preview</a>
+        <a href="#security">Security</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#download">Download</a>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span>Public Release · PRIME Alpha Engine</span>
+          </div>
+          <h1>A living local AI companion for Windows.</h1>
+          <p class="hero-lead">
+            <strong>PRIME v1.0</strong> lives quietly in the corner of your desktop. Tap him to fire up
+            <strong>PRIME Alpha</strong> offline, ask questions with voice or text, capture quick notes,
+            and trigger everyday Windows shortcuts — with zero trackers and zero cloud lock-in.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#download">Get PRIME v1.0</a>
+            <a class="btn btn-ghost" href="#ignition">Try V12 Ignition</a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>Engine</dt>
+              <dd>PRIME Alpha</dd>
+            </div>
+            <div>
+              <dt>Privacy</dt>
+              <dd>100% Local</dd>
+            </div>
+            <div>
+              <dt>Platform</dt>
+              <dd>Windows x64</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img class="hero-banner" src="./assets/brand/prime-moon-banner.jpg" alt="PRIME floating companion atmospheric banner" loading="eager">
+            <div class="hero-mascot-float" aria-hidden="true">
+              <img src="./assets/brand/prime-companion-body.png" alt="">
+            </div>
+            <div class="hero-card-bar">
+              <span class="status-live"><span class="live-dot"></span>PRIME Alpha · Ready</span>
+              <span class="bar-meta">Offline · Loopback Only</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What's in Public v1.0</span>
+          <h2>Focused, fast, and built to grow with updates.</h2>
+          <p>This first public release ships the core desktop companion experience — light on RAM, easy to use, and completely transparent.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.4"/><circle cx="15" cy="10" r="1.4"/><path d="M9 15c1 1 5 1 6 0"/></svg>
+            </div>
+            <h3>Living Desktop Companion</h3>
+            <p>A lightweight floating mascot with smooth cursor-tracking eyes, natural blinking, draggable placement, and a frosty glass chat popup.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9h3a6 6 0 1 1 12 0h3a9 9 0 0 0-9-9z"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1.5"/></svg>
+            </div>
+            <h3>Speedometer Ignition</h3>
+            <p>A 270° RPM tachometer cluster with live needle sweep, gradient arc, and authentic V12 startup audio that brings PRIME Alpha online on demand.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v11H7l-3 3V5z"/><path d="M8 9h8M8 12h5"/></svg>
+            </div>
+            <h3>PRIME Alpha Local Chat</h3>
+            <p>Streaming conversational replies in English and Hinglish powered locally on your own machine through the PRIME Alpha engine — no API keys needed.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+            </div>
+            <h3>Quick Notes</h3>
+            <p>Jot down ideas, reminders, and to-dos straight from the popup or by voice. Notes persist locally in a single atomic JSON file.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+            </div>
+            <h3>Offline Voice &amp; Speech</h3>
+            <p>Push-to-talk with Windows speech recognition (<kbd>Ctrl+Shift+V</kbd>) and smooth sentence-streaming spoken replies while PRIME writes.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+            </div>
+            <h3>Basic Windows Shortcuts</h3>
+            <p>Strictly allowlisted quick commands: time, date, battery, volume, mute, play/pause, next/prev track, and opening Chrome, Edge, Notepad, Calculator, Explorer, Paint, or Settings.</p>
+          </article>
+        </div>
+
+        <div class="roadmap-banner">
+          <div>
+            <span class="eyebrow">Roadmap</span>
+            <h3>More capabilities are arriving in future updates.</h3>
+            <p>Public v1.0 stays intentionally slim so we can ship rock-solid releases, gather feedback, and roll out deeper assistant workflows over time.</p>
+          </div>
+          <span class="roadmap-badge">v1.0 → v1.x</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE IGNITION DEMO -->
+    <section class="section section-alt" id="ignition">
+      <div class="container ignition-grid">
+        <div class="ignition-copy">
+          <span class="eyebrow">Signature Experience</span>
+          <h2>Start your AI like a supercar.</h2>
+          <p>
+            Instead of running silently in the background eating RAM, PRIME Alpha stays asleep until you
+            tap the physical push-to-start button. Hear the real 6.0L V12 crank while the 270° tachometer
+            sweeps smoothly to online.
+          </p>
+          <ul class="check-list">
+            <li>Zero background memory use before you press Start.</li>
+            <li>GPU-smooth CSS needle &amp; arc sweep with no flicker.</li>
+            <li>Skip anytime to use Quick Notes and Windows shortcuts without loading PRIME Alpha.</li>
+          </ul>
+          <div class="demo-controls">
+            <button class="btn btn-primary" id="demo-start-btn" type="button">Fire Up Preview</button>
+            <button class="btn btn-ghost" id="demo-reset-btn" type="button">Reset</button>
+            <label class="toggle-inline">
+              <input type="checkbox" id="demo-sound-toggle" checked>
+              <span>Engine sound</span>
+            </label>
+          </div>
+          <p class="tiny-note">Interactive preview runs locally in your browser — audio plays only when you click.</p>
+        </div>
+
+        <div class="ignition-stage">
+          <div class="speedo-card" id="demo-card">
+            <div class="sp-top">
+              <span class="sp-eyebrow">PRIME · ALPHA V12</span>
+              <span class="sp-gear" id="demo-gear">P · STANDBY</span>
+            </div>
+            <div class="sp-dial">
+              <svg class="sp-svg" viewBox="0 0 240 240" aria-hidden="true">
+                <defs>
+                  <linearGradient id="site-sp-grad" gradientUnits="userSpaceOnUse" x1="200" y1="190" x2="40" y2="190">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="52%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#ef4444"/>
+                  </linearGradient>
+                </defs>
+                <circle class="sp-bezel" cx="120" cy="120" r="110"/>
+                <g transform="rotate(135 120 120)">
+                  <circle class="sp-track" cx="120" cy="120" r="101"/>
+                  <circle class="sp-arc" id="demo-arc" cx="120" cy="120" r="101"/>
+                  <circle class="sp-redline" cx="120" cy="120" r="101"/>
+                </g>
+                <g id="demo-ticks"></g>
+                <g id="demo-nums"></g>
+                <g class="sp-needle-wrap" id="demo-needle">
+                  <polygon class="sp-needle" points="120,26 116.5,120 123.5,120"/>
+                </g>
+              </svg>
+              <button class="sp-btn" id="demo-dial-btn" type="button" aria-label="Trigger PRIME Alpha ignition preview">
+                <img src="./assets/brand/engine-start-button.jpg" alt="Engine Start Stop" draggable="false">
+              </button>
+            </div>
+            <div class="sp-readout">
+              <div class="sp-rpm">
+                <strong id="demo-rpm">0</strong>
+                <span>RPM</span>
+              </div>
+              <div class="sp-sep" aria-hidden="true"></div>
+              <div class="sp-meta">
+                <div class="sp-status" id="demo-status">Tap to preview ignition</div>
+                <div class="sp-sub">PRIME Alpha · Local Offline</div>
+              </div>
+            </div>
+          </div>
+          <audio id="demo-audio" src="./assets/audio/engine-start.ogg" preload="none"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOT SHOWCASE -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Real App Captures</span>
+          <h2>Exactly what ships in Public v1.0.</h2>
+          <p>Direct renders from the PRIME v1.0 desktop companion — no mockups, no extra hidden tabs.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="PRIME v1.0 screens">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-shot="chat">Ask &amp; Notes</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-shot="idle">Ignition Standby</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-shot="crank">Cranking</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-shot="ready">Online</button>
+        </div>
+
+        <figure class="shot-frame">
+          <img id="shot-img" src="./assets/screens/companion-chat.png" alt="PRIME v1.0 companion chat popup showing Ask and Notes tabs and PRIME Alpha status">
+          <figcaption id="shot-cap">Floating companion expanded with frosty glass Ask &amp; Notes tabs and PRIME Alpha status.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="section section-alt" id="security">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Built Safely</span>
+          <h2>Hardened desktop app &amp; hardened website.</h2>
+          <p>PRIME v1.0 is engineered with strict default-deny boundaries — both inside the Windows app and on this download page.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Desktop App Boundaries</h3>
+            <ul class="check-list">
+              <li>Sandboxed Electron renderer with <code>contextIsolation: true</code> and <code>nodeIntegration: false</code>.</li>
+              <li>Strict Content Security Policy (<code>connect-src 'none'</code>) inside the UI window.</li>
+              <li>IPC sender URL validation and explicit operation allowlist.</li>
+              <li>PRIME Alpha binds strictly to <code>127.0.0.1</code> loopback — never exposed to your LAN or internet.</li>
+              <li>Basic app launcher only permits a fixed list of standard Windows apps with zero shell interpolation.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>This Website's Guarantees</h3>
+            <ul class="check-list">
+              <li>Zero external CDNs, zero third-party scripts, zero Google Fonts, zero analytics.</li>
+              <li>Zero cookies, zero local telemetry, zero remote API calls (<code>connect-src 'none'</code>).</li>
+              <li>Strict <code>no-referrer</code> policy and safe DOM rendering with zero <code>innerHTML</code>.</li>
+              <li>All downloads are served over HTTPS directly from official GitHub Releases with SHA-256 verification.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="notice-card">
+          <strong>Honest Alpha Note (Windows SmartScreen):</strong>
+          Public v1.0 is currently unsigned because we don't yet hold a commercial code-signing certificate.
+          Windows Defender SmartScreen may display <em>"Unknown publisher"</em> on first run.
+          Always verify the file's SHA-256 checksum against the release hash below before running.
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="download-card">
+          <div class="dl-copy">
+            <span class="eyebrow">Windows Installer</span>
+            <h2>Download PRIME v1.0</h2>
+            <p id="dl-desc">Official public release package for Windows 10 &amp; 11 (64-bit). Includes the floating companion, V12 speedometer ignition, Quick Notes, offline voice, and PRIME Alpha integration.</p>
+            <div class="dl-meta">
+              <span class="chip" id="dl-version">v1.0.0</span>
+              <span class="chip">Windows 10 / 11 · x64</span>
+              <span class="chip" id="dl-size">Release via GitHub</span>
+            </div>
+            <div class="dl-actions">
+              <a class="btn btn-primary" id="dl-btn" href="#download" rel="noopener noreferrer">Download Installer</a>
+              <a class="btn btn-ghost" id="dl-repo-btn" href="#security" rel="noopener noreferrer">Verify &amp; Security</a>
+            </div>
+            <p class="tiny-note" id="dl-note">Release binary link will activate as soon as the GitHub Release asset is published.</p>
+          </div>
+
+          <div class="dl-verify">
+            <h3>Verify SHA-256 Checksum</h3>
+            <p>After downloading, confirm integrity in PowerShell:</p>
+            <pre class="code-box"><code id="sha-cmd">Get-FileHash .\PRIME-Setup-1.0.0-x64.exe -Algorithm SHA256</code></pre>
+            <div class="sha-row">
+              <span class="sha-label">Expected SHA-256</span>
+              <button class="btn-mini" id="copy-sha-btn" type="button">Copy command</button>
+            </div>
+            <div class="sha-val" id="sha-val">Published on the GitHub Releases page alongside each build.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="eyebrow">FAQ</span>
+          <h2>Quick answers before you install.</h2>
+        </div>
+
+        <details class="faq-item" open>
+          <summary>Does PRIME v1.0 send my chats or notes to the cloud?</summary>
+          <p>No. Notes are saved locally in <code>%LOCALAPPDATA%\PRIME-v1\notes.json</code> and PRIME Alpha runs strictly on <code>127.0.0.1</code> on your own PC. This website itself makes zero outbound connections.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is PRIME Alpha?</summary>
+          <p>PRIME Alpha is PRIME's local offline AI runtime experience. It launches only when you press the speedometer Start button, so it doesn't waste RAM while idle. The local AI package is kept separate from this web repository to keep downloads fast and clean.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do I need a GPU?</summary>
+          <p>No. PRIME v1.0 is designed for everyday Windows laptops and desktops. A modern CPU with 8 GB+ RAM handles the companion smoothly; 16 GB RAM gives extra headroom for PRIME Alpha.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why is Public v1.0 smaller than future versions?</summary>
+          <p>We intentionally shipped a clean, minimal, dependable v1.0 first so you get the living companion, V12 ignition, PRIME Alpha chat, Quick Notes, and basic voice shortcuts without bloat. More features will ship cleanly in future updates.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I verify this app and report a security issue?</summary>
+          <p>Check the <code>SECURITY.md</code> file inside the repository, compare your installer's SHA-256 hash using PowerShell, and review every single line of source code right on GitHub.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>PRIME v1.0</strong>
+        <span>Powered by PRIME Alpha · Built for Windows</span>
+      </div>
+      <div class="footer-credit">
+        <span>V12 audio: Aston Martin Rapide (2010), CC BY-SA 3.0 via Wikimedia Commons.</span>
+        <span>Zero trackers · Zero cookies · Static HTTPS hosting</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

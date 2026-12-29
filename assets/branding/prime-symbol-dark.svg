@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PRIME symbol">
+  <!-- PRIME Tri-Axis Aperture Symbol (exact 120-degree symmetry) -->
+  <path d="M23.81 44.20 L53.90 44.20 L56.50 48.71 L53.90 53.22 L18.60 53.22 Z" fill="#F4F4F6"/>
+  <path d="M30.35 27.16 L15.31 53.22 L10.10 53.22 L7.50 48.71 L25.15 18.14 Z" fill="#F4F4F6"/>
+  <path d="M41.84 41.35 L26.79 15.29 L29.40 10.78 L34.60 10.78 L52.25 41.35 Z" fill="#D11D25"/>
+</svg>

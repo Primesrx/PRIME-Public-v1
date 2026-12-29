@@ -1,0 +1,69 @@
+{
+  "name": "prime-public",
+  "version": "1.0.0",
+  "private": true,
+  "productName": "PRIME",
+  "description": "PRIME v1.0 — Lightweight local Windows AI desktop companion powered by PRIME Alpha.",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node scripts/check-syntax.js",
+    "pack:win": "electron-builder --win dir",
+    "build:win": "electron-builder --win nsis"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "build": {
+    "appId": "com.prime.public.v1",
+    "productName": "PRIME",
+    "copyright": "PRIME Project",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets/branding"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "src/**/*",
+      "assets/branding/**/*",
+      "assets/audio/**/*",
+      "package.json",
+      "!docs/**/*",
+      "!scripts/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/branding/prime.ico",
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createStartMenuShortcut": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "PRIME",
+      "installerIcon": "assets/branding/prime.ico",
+      "uninstallerIcon": "assets/branding/prime.ico",
+      "installerHeaderIcon": "assets/branding/prime.ico",
+      "installerSidebar": "assets/branding/installerSidebar.bmp",
+      "uninstallerSidebar": "assets/branding/uninstallerSidebar.bmp",
+      "installerHeader": "assets/branding/installerHeader.bmp",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}
