@@ -42,16 +42,16 @@ const $ = (id) => document.getElementById(id);
 (function initTheme() {
   const root = document.documentElement;
   const saved = (() => {
-    try { return localStorage.getItem('prime-theme'); } catch { return null; }
+    try { return localStorage.getItem('prime-theme-v2'); } catch { return null; }
   })();
-  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  root.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
 
   const btn = $('theme-toggle');
   if (!btn) return;
   btn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
-    try { localStorage.setItem('prime-theme', next); } catch { /* ignore */ }
+    try { localStorage.setItem('prime-theme-v2', next); } catch { /* ignore */ }
   });
 })();
 

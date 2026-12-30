@@ -49,3 +49,9 @@ When present, tapping **Start** on the speedometer launches PRIME Alpha strictly
 - See [SECURITY.md](./SECURITY.md) for the security model and checksum verification.
 - See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for open-source and audio attributions.
 - See [PUBLISH_GITHUB.md](./PUBLISH_GITHUB.md) for GitHub Desktop publishing steps.
+
+## Credits
+
+All app development credits belong to the **LocalHost App Development Team**.
+
+- Discord Server: [https://discord.gg/RgnWCn5E9t](https://discord.gg/RgnWCn5E9t)
