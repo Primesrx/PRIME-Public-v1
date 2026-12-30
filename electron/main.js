@@ -2,7 +2,7 @@
 
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { app, BrowserWindow, Tray, Menu, nativeImage, screen, globalShortcut, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, Tray, Menu, nativeImage, screen, globalShortcut, ipcMain, dialog, shell } = require('electron');
 const { PublicPrimeEngine } = require('../src/core/engine');
 const { warmupTtsWorker } = require('../src/desktop/tts-service');
 
@@ -17,6 +17,11 @@ const ALLOWED_OPS = new Set([
   'app.status',
   'alpha.start',
   'alpha.stop',
+  'alpha.setPackageDir',
+  'alpha.download',
+  'updates.status',
+  'updates.check',
+  'updates.setFeedUrl',
   'command.parse',
   'command.openApp',
   'chat.send',
@@ -160,6 +165,22 @@ app.whenReady().then(() => {
     if (!isTrustedSender(event)) return false;
     setExpanded(Boolean(expanded));
     return isExpanded;
+  });
+
+  ipcMain.handle('prime:pickFolder', async (event) => {
+    if (!isTrustedSender(event)) return null;
+    const out = await dialog.showOpenDialog(win, { properties: ['openDirectory'], title: 'Select PRIME Alpha Package Folder' });
+    return out.canceled || !out.filePaths.length ? null : out.filePaths[0];
+  });
+
+  ipcMain.handle('prime:openExternal', async (event, rawUrl) => {
+    if (!isTrustedSender(event)) return { ok: false };
+    try {
+      const u = new URL(String(rawUrl || ''));
+      if (u.protocol !== 'https:') return { ok: false };
+      await shell.openExternal(u.href);
+      return { ok: true };
+    } catch { return { ok: false }; }
   });
 
   ipcMain.on('prime:moveBy', (event, { dx, dy }) => {

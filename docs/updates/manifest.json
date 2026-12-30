@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "channel": "stable",
+  "minSupportedVersion": "1.0.0",
+  "publishedAt": "2026-12-30T12:06:05.729Z",
+  "releasedAt": "2026-12-30",
+  "announcement": "",
+  "announcementKind": "info",
+  "maintenanceMode": false,
+  "maintenanceMessage": "",
+  "installer": {
+    "url": "",
+    "sha256": "",
+    "sizeLabel": "Windows x64 Installer"
+  },
+  "releaseNotes": "Initial PRIME v1.0 Public Release powered by PRIME Alpha Series. Monochrome UI, new transparent P logo, real audio-reactive RPM ignition, Alpha Hub updates, and remote feature control.",
+  "branding": {
+    "appTitle": "PRIME",
+    "tagline": "Local AI Desktop Companion · PRIME Alpha Series",
+    "defaultTheme": "dark",
+    "accentColor": "monochrome",
+    "welcomeMessage": "Hi! I'm PRIME powered by the PRIME Alpha Series. Ask anything, run quick shortcuts, or check the Alpha tab for updates.",
+    "updateFeedUrl": "https://primesrx.github.io/PRIME-Public-v1/updates/manifest.json"
+  },
+  "features": {
+    "floatingCompanion": true,
+    "speedometerIgnition": true,
+    "notes": true,
+    "quickCommands": true,
+    "voiceInput": true,
+    "voiceOutput": true,
+    "alphaHub": true,
+    "plugins": false,
+    "knowledgeBrain": false,
+    "webResearch": false,
+    "imageStudio": false,
+    "themeSelector": true,
+    "mainWindowFirst": false
+  },
+  "featureCatalog": [
+    {
+      "id": "floatingCompanion",
+      "label": "Floating Companion",
+      "description": "Draggable desktop mascot with living eyes and glass popup.",
+      "enabled": true,
+      "tier": "core"
+    },
+    {
+      "id": "speedometerIgnition",
+      "label": "Speedometer Ignition",
+      "description": "Push-to-start cluster with real audio-reactive RPM needle.",
+      "enabled": true,
+      "tier": "core"
+    },
+    {
+      "id": "notes",
+      "label": "Quick Notes",
+      "description": "Local sticky notes saved atomically on the user's PC.",
+      "enabled": true,
+      "tier": "core"
+    },
+    {
+      "id": "quickCommands",
+      "label": "Windows Quick Shortcuts",
+      "description": "Time, date, battery, volume, mute, media, Chrome, Edge, Notepad, Settings.",
+      "enabled": true,
+      "tier": "core"
+    },
+    {
+      "id": "voiceInput",
+      "label": "Offline Voice Input",
+      "description": "Push-to-talk Windows Speech command listening (Ctrl+Shift+V).",
+      "enabled": true,
+      "tier": "core"
+    },
+    {
+      "id": "voiceOutput",
+      "label": "Voice Output Replies",
+      "description": "Smooth sentence-by-sentence spoken replies.",
+      "enabled": true,
+      "tier": "core"
+    },
+    {
+      "id": "alphaHub",
+      "label": "Alpha Hub & Updates",
+      "description": "Shows available PRIME Alpha Series packs, Locate Folder, and update checks.",
+      "enabled": true,
+      "tier": "core"
+    },
+    {
+      "id": "plugins",
+      "label": "Plugins & Slash Macros",
+      "description": "Ship curated slash command packs and integrations via updates.",
+      "enabled": false,
+      "tier": "addon"
+    },
+    {
+      "id": "knowledgeBrain",
+      "label": "Knowledge Brain",
+      "description": "Persistent topic learning and local memory bank.",
+      "enabled": false,
+      "tier": "addon"
+    },
+    {
+      "id": "webResearch",
+      "label": "Live Web Research",
+      "description": "Optional online search with source attribution.",
+      "enabled": false,
+      "tier": "addon"
+    },
+    {
+      "id": "imageStudio",
+      "label": "Image Studio",
+      "description": "Offline local image generation screen.",
+      "enabled": false,
+      "tier": "addon"
+    },
+    {
+      "id": "themeSelector",
+      "label": "Theme Switcher",
+      "description": "Allow users to switch Dark / Light / Accent palettes.",
+      "enabled": true,
+      "tier": "ui"
+    },
+    {
+      "id": "mainWindowFirst",
+      "label": "Open Main Window First",
+      "description": "Launch main window first instead of floating icon.",
+      "enabled": false,
+      "tier": "ui"
+    }
+  ],
+  "alphaSeries": [
+    {
+      "id": "alpha-1",
+      "name": "PRIME Alpha-1",
+      "subtitle": "Fast & Light",
+      "ramLabel": "4 GB RAM",
+      "sizeLabel": "~1.0 GB",
+      "status": "available",
+      "recommended": true,
+      "description": "Ultra-fast local assistant ideal for everyday chat, quick commands, and older laptops.",
+      "downloadUrl": "",
+      "sha256": "",
+      "engineUrl": "",
+      "engineSha256": "",
+      "fileName": "prime-alpha-1.alpha"
+    },
+    {
+      "id": "alpha-3",
+      "name": "PRIME Alpha-3",
+      "subtitle": "Balanced Everyday",
+      "ramLabel": "6 GB RAM",
+      "sizeLabel": "~2.0 GB",
+      "status": "coming_soon",
+      "recommended": false,
+      "description": "Smarter natural English & Hinglish conversations with crisp reasoning and low memory usage.",
+      "downloadUrl": "",
+      "sha256": "",
+      "engineUrl": "",
+      "engineSha256": "",
+      "fileName": "prime-alpha-3.alpha"
+    },
+    {
+      "id": "alpha-4",
+      "name": "PRIME Alpha-4",
+      "subtitle": "Smart Companion",
+      "ramLabel": "8 GB RAM",
+      "sizeLabel": "~2.6 GB",
+      "status": "coming_soon",
+      "recommended": false,
+      "description": "Enhanced context memory, better follow-ups, and stronger multi-step task planning.",
+      "downloadUrl": "",
+      "sha256": "",
+      "engineUrl": "",
+      "engineSha256": "",
+      "fileName": "prime-alpha-4.alpha"
+    },
+    {
+      "id": "alpha-5",
+      "name": "PRIME Alpha-5",
+      "subtitle": "Pro Reasoning",
+      "ramLabel": "10 GB RAM",
+      "sizeLabel": "~3.4 GB",
+      "status": "locked",
+      "recommended": false,
+      "description": "Deeper technical explanations, structured problem solving, and richer creative writing.",
+      "downloadUrl": "",
+      "sha256": "",
+      "engineUrl": "",
+      "engineSha256": "",
+      "fileName": "prime-alpha-5.alpha"
+    },
+    {
+      "id": "alpha-7",
+      "name": "PRIME Alpha-7",
+      "subtitle": "Flagship Power",
+      "ramLabel": "12–16 GB RAM",
+      "sizeLabel": "~4.7 GB",
+      "status": "locked",
+      "recommended": false,
+      "description": "Flagship PRIME Alpha Series intelligence for heavy multitasking and long-form conversations.",
+      "downloadUrl": "",
+      "sha256": "",
+      "engineUrl": "",
+      "engineSha256": "",
+      "fileName": "prime-alpha-7.alpha"
+    }
+  ],
+  "plugins": [
+    {
+      "id": "quick-macros",
+      "name": "Quick Slash Macros",
+      "category": "Productivity",
+      "version": "1.0.0",
+      "status": "enabled",
+      "trigger": "/summary, /translate, /grammar",
+      "description": "Instant built-in prompt macros inside chat.",
+      "downloadUrl": ""
+    },
+    {
+      "id": "chrome-bridge",
+      "name": "Chrome & Edge Bridge",
+      "category": "Browser",
+      "version": "1.0.0",
+      "status": "coming_soon",
+      "trigger": "browser extension",
+      "description": "Send selected page text straight to PRIME.",
+      "downloadUrl": ""
+    },
+    {
+      "id": "spotify-control",
+      "name": "Spotify Control",
+      "category": "Media",
+      "version": "1.0.0",
+      "status": "coming_soon",
+      "trigger": "play / pause / next",
+      "description": "Control desktop music playback directly from chat.",
+      "downloadUrl": ""
+    }
+  ],
+  "notifications": [
+    {
+      "id": "welcome-v1",
+      "type": "banner",
+      "kind": "feature",
+      "title": "PRIME v1.0 is Live",
+      "message": "New monochrome P identity, audio-reactive RPM ignition, and Alpha Hub updates are ready.",
+      "dismissible": true,
+      "ctaLabel": "Open Alpha Hub",
+      "ctaUrl": "",
+      "options": []
+    },
+    {
+      "id": "poll-next-alpha",
+      "type": "poll",
+      "kind": "poll",
+      "title": "Quick Poll",
+      "message": "Which PRIME Alpha upgrade do you want unlocked next?",
+      "dismissible": true,
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "options": [
+        "PRIME Alpha-3 (Balanced)",
+        "PRIME Alpha-4 (Smart)",
+        "Plugins & Macros Pack"
+      ]
+    }
+  ]
+}

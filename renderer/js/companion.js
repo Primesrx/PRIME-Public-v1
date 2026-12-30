@@ -106,6 +106,79 @@ function setSpeedoRpm(rpm) {
 
 function stopSpeedoTimer() {
   if (state.rpmTimer) { clearInterval(state.rpmTimer); state.rpmTimer = null; }
+  if (state.rpmRaf) { cancelAnimationFrame(state.rpmRaf); state.rpmRaf = null; }
+  const ov = $('ignition-overlay');
+  if (ov) ov.classList.remove('audio-live');
+}
+
+function ensureAudioMeter() {
+  const audio = $('engine-audio');
+  if (!audio) return null;
+  if (!state.audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    state.audioCtx = new AC();
+    state.analyser = state.audioCtx.createAnalyser();
+    state.analyser.fftSize = 1024;
+    state.analyser.smoothingTimeConstant = 0.52;
+    state.analyser.connect(state.audioCtx.destination);
+    state.timeBuf = new Uint8Array(state.analyser.fftSize);
+    state.freqBuf = new Uint8Array(state.analyser.frequencyBinCount);
+    state.mediaSrc = state.audioCtx.createMediaElementSource(audio);
+    state.mediaSrc.connect(state.analyser);
+  }
+  if (state.audioCtx.state === 'suspended') void state.audioCtx.resume().catch(() => {});
+  return state;
+}
+
+function startAudioReactiveRpm() {
+  const audio = $('engine-audio');
+  const ov = $('ignition-overlay');
+  if (!audio || !state.analyser) return;
+  if (state.rpmRaf) cancelAnimationFrame(state.rpmRaf);
+  if (ov) ov.classList.add('audio-live');
+  let rpm = 0;
+  let peakRms = 0.08;
+  const loop = () => {
+    const active = !audio.paused && !audio.ended && audio.volume > 0.01;
+    if (active) {
+      state.analyser.getByteTimeDomainData(state.timeBuf);
+      state.analyser.getByteFrequencyData(state.freqBuf);
+      let sq = 0;
+      for (let i = 0; i < state.timeBuf.length; i++) {
+        const v = (state.timeBuf[i] - 128) / 128;
+        sq += v * v;
+      }
+      const rms = Math.sqrt(sq / state.timeBuf.length);
+      if (rms > peakRms) peakRms = rms;
+      else peakRms = Math.max(0.08, peakRms * 0.996);
+      let wSum = 0; let mSum = 0; let band = 0;
+      const hi = Math.min(96, state.freqBuf.length);
+      for (let b = 1; b < hi; b++) {
+        const m = state.freqBuf[b] / 255;
+        wSum += b * m; mSum += m;
+        if (b <= 36) band += m;
+      }
+      const centroid = mSum > 0.01 ? (wSum / mSum) / hi : 0;
+      const normRms = Math.min(1, rms / Math.max(0.08, peakRms * 0.92));
+      const energy = normRms * 0.62 + Math.min(1, band / 12) * 0.22 + centroid * 0.16;
+      const target = (energy < 0.03 ? 0 : Math.min(9600, 650 + Math.pow(energy, 0.92) * 8950)) * Math.min(1, audio.volume / 0.6);
+      rpm += (target - rpm) * (target > rpm ? 0.36 : 0.12);
+      setSpeedoRpm(rpm);
+      state.rpmRaf = requestAnimationFrame(loop);
+      return;
+    }
+    const rest = state.alphaAvailable ? 900 : (state.igniting ? 850 : 0);
+    rpm += (rest - rpm) * 0.1;
+    setSpeedoRpm(Math.abs(rpm - rest) < 12 ? rest : rpm);
+    if (Math.abs(rpm - rest) < 12) {
+      if (ov) ov.classList.remove('audio-live');
+      state.rpmRaf = null;
+      return;
+    }
+    state.rpmRaf = requestAnimationFrame(loop);
+  };
+  state.rpmRaf = requestAnimationFrame(loop);
 }
 
 function playEngineAudio() {
@@ -113,18 +186,21 @@ function playEngineAudio() {
   if (!audio) return;
   if (state.audioFadeTimer) { clearInterval(state.audioFadeTimer); state.audioFadeTimer = null; }
   try {
+    ensureAudioMeter();
     audio.pause();
     audio.currentTime = 0;
     audio.volume = 0.85;
-    audio.play().catch(() => {});
+    const p = audio.play();
+    if (p && typeof p.then === 'function') p.then(() => startAudioReactiveRpm()).catch(() => {});
+    else startAudioReactiveRpm();
     setTimeout(() => {
       let vol = audio.volume;
       state.audioFadeTimer = setInterval(() => {
-        vol = Math.max(0, vol - 0.09);
+        vol = Math.max(0, vol - 0.08);
         audio.volume = vol;
         if (vol <= 0.02) { clearInterval(state.audioFadeTimer); state.audioFadeTimer = null; audio.pause(); }
       }, 90);
-    }, 5500);
+    }, 5800);
   } catch { /* ignore */ }
 }
 
@@ -166,29 +242,21 @@ async function triggerEngineIgnition() {
   $('ign-gear').textContent = 'S · CRANKING';
   $('ign-status').textContent = 'Starting PRIME Alpha…';
 
-  let tick = 0;
-  setSpeedoRpm(1800);
-  state.rpmTimer = setInterval(() => {
-    tick += 1;
-    if (tick <= 6) setSpeedoRpm(1800 + tick * 1100);
-    else if (tick <= 10) setSpeedoRpm(8400 - (tick - 6) * 980);
-    else setSpeedoRpm(4200 + Math.round(Math.sin(tick * 0.7) * 650));
-  }, 190);
-
   try {
     const res = await api.request('alpha.start');
-    stopSpeedoTimer();
     if (res && res.status) updateRuntimeUi(res.status);
     if (res && res.started) {
       ov.classList.remove('starting');
       ov.classList.add('ready');
-      setSpeedoRpm(9200);
       $('ign-gear').textContent = 'D · ONLINE';
-      $('ign-status').textContent = 'PRIME Alpha Online';
+      $('ign-status').textContent = `${(res.status && res.status.modelLabel) || 'PRIME Alpha'} Online`;
       flashHappy();
-      setTimeout(() => { state.igniting = false; dismissIgnitionOverlay(false); }, 680);
+      setTimeout(() => { state.igniting = false; stopSpeedoTimer(); dismissIgnitionOverlay(false); }, 850);
       return;
     }
+    stopSpeedoTimer();
+    const audio = $('engine-audio');
+    if (audio) { try { audio.pause(); audio.currentTime = 0; } catch {} }
     ov.classList.remove('starting');
     setSpeedoRpm(0);
     $('ign-gear').textContent = 'P · STANDBY';
@@ -206,11 +274,155 @@ async function triggerEngineIgnition() {
 
 function updateRuntimeUi(status) {
   state.alphaAvailable = Boolean(status && status.available);
+  const label = (status && status.modelLabel) || 'PRIME Alpha';
   $('ai-dot').classList.toggle('ready', state.alphaAvailable);
   $('ai-runtime-status').textContent = state.alphaAvailable
-    ? 'PRIME Alpha · Ready'
-    : `PRIME Alpha · ${(status && status.state) || 'Stopped'}`;
+    ? `${label} · Ready`
+    : (status && status.configured ? `${label} · Ready to start` : 'PRIME Alpha · Setup needed');
   $('btn-start-ai').hidden = state.alphaAvailable;
+  if ($('hub-pkg-status')) {
+    $('hub-pkg-status').textContent = status && status.configured
+      ? `Installed: ${label}`
+      : 'PRIME Alpha not installed yet';
+  }
+  if ($('ign-model')) $('ign-model').textContent = `${label} · Local Offline`;
+}
+
+/* ---------- Alpha Hub (Remote Manifest from Admin Portal) ---------- */
+function renderRemoteManifest(remote) {
+  if (!remote || !remote.manifest) return;
+  const m = remote.manifest;
+  const ann = $('ann-banner');
+  if (ann) {
+    const txt = String(m.maintenanceMode && m.maintenanceMessage ? m.maintenanceMessage : (m.announcement || '')).trim();
+    ann.hidden = !txt;
+    ann.textContent = txt;
+    ann.className = `ann-banner${m.announcementKind === 'warning' || m.maintenanceMode ? ' warning' : ''}`;
+  }
+  const nFeed = $('notif-feed');
+  if (nFeed) {
+    let dismissed = [];
+    let votes = {};
+    try { dismissed = JSON.parse(localStorage.getItem('prime-dismissed-notes') || '[]'); } catch {}
+    try { votes = JSON.parse(localStorage.getItem('prime-poll-votes') || '{}'); } catch {}
+    const items = (Array.isArray(m.notifications) ? m.notifications : []).filter((n) => n && !dismissed.includes(n.id));
+    nFeed.replaceChildren();
+    nFeed.hidden = items.length === 0;
+    for (const n of items) {
+      const card = el('div', `nf-card ${n.kind || 'info'}`);
+      const head = el('div', 'nf-head');
+      head.append(el('strong', '', n.title || String(n.type || '').toUpperCase()));
+      if (n.dismissible !== false) {
+        const x = el('button', 'nf-dismiss', '×');
+        x.type = 'button';
+        x.setAttribute('aria-label', 'Dismiss');
+        x.addEventListener('click', () => {
+          dismissed.push(n.id);
+          try { localStorage.setItem('prime-dismissed-notes', JSON.stringify(dismissed)); } catch {}
+          card.remove();
+          if (!nFeed.children.length) nFeed.hidden = true;
+        });
+        head.append(x);
+      }
+      card.append(head);
+      if (n.message) card.append(el('div', '', n.message));
+      if (n.type === 'poll' && Array.isArray(n.options) && n.options.length) {
+        const opts = el('div', 'nf-opts');
+        for (const opt of n.options) {
+          const btn = el('button', `nf-opt${votes[n.id] === opt ? ' voted' : ''}`, `${votes[n.id] === opt ? '✓ ' : ''}${opt}`);
+          btn.type = 'button';
+          btn.addEventListener('click', () => {
+            votes[n.id] = opt;
+            try { localStorage.setItem('prime-poll-votes', JSON.stringify(votes)); } catch {}
+            opts.querySelectorAll('.nf-opt').forEach((b, i) => {
+              const label = n.options[i];
+              const hit = label === opt;
+              b.classList.toggle('voted', hit);
+              b.textContent = `${hit ? '✓ ' : ''}${label}`;
+            });
+          });
+          opts.append(btn);
+        }
+        card.append(opts);
+      }
+      if (n.ctaLabel) {
+        const cta = el('button', 'nf-cta', n.ctaLabel);
+        cta.type = 'button';
+        cta.addEventListener('click', () => {
+          if (n.ctaUrl && /^https:\/\//i.test(n.ctaUrl) && typeof api.openExternal === 'function') {
+            void api.openExternal(n.ctaUrl);
+          } else {
+            void setExpanded(true, 'alpha');
+          }
+        });
+        card.append(cta);
+      }
+      nFeed.append(card);
+    }
+  }
+  if ($('hub-title')) $('hub-title').textContent = `${(m.branding && m.branding.appTitle) || 'PRIME'} v${remote.currentVersion || '1.0.0'}`;
+  if ($('hub-update-status')) {
+    if (remote.updateAvailable) $('hub-update-status').textContent = `Update v${remote.latestVersion} available!`;
+    else if (remote.lastError) $('hub-update-status').textContent = `Offline (${remote.lastError})`;
+    else if (remote.lastCheckedAt) $('hub-update-status').textContent = `Up to date · v${remote.latestVersion}`;
+    else $('hub-update-status').textContent = `Channel: ${m.channel || 'stable'}`;
+  }
+  if ($('hub-feed-input') && document.activeElement !== $('hub-feed-input')) {
+    $('hub-feed-input').value = remote.feedUrl || '';
+  }
+
+  // Render PRIME Alpha Series catalog
+  const host = $('hub-alpha-models');
+  if (host) {
+    host.replaceChildren();
+    for (const item of (Array.isArray(m.alphaSeries) ? m.alphaSeries : [])) {
+      const card = el('div', 'hub-item');
+      const top = el('div', 'hub-row');
+      const left = el('div');
+      left.append(el('strong', '', item.name || item.id));
+      const meta = [item.subtitle, item.ramLabel, item.sizeLabel].filter(Boolean).join(' · ');
+      if (meta) left.append(el('div', 'hub-sub', meta));
+      const badgeCls = item.status === 'available' ? 'ok' : (item.status === 'beta' ? 'warn' : '');
+      const badge = el('span', `hub-badge ${badgeCls}`, item.recommended ? 'Recommended' : String(item.status || '').replace('_', ' '));
+      top.append(left, badge);
+      card.append(top);
+      if (item.description) card.append(el('div', 'hub-sub', item.description));
+      if ((item.status === 'available' || item.status === 'beta') && item.downloadUrl && item.sha256) {
+        const act = el('button', 'b-mini-btn hub-btn-light', `Download ${item.name}`);
+        act.type = 'button';
+        act.style.marginTop = '6px';
+        act.addEventListener('click', async () => {
+          const prog = $('hub-progress');
+          if (prog) { prog.hidden = false; prog.textContent = `Starting ${item.name} download…`; }
+          try {
+            const res = await api.request('alpha.download', { id: item.id });
+            if (res && res.status) updateRuntimeUi(res.status);
+          } catch (err) {
+            if (prog) { prog.hidden = false; prog.textContent = (err && err.message) || 'Download failed.'; }
+          }
+        });
+        card.append(act);
+      }
+      host.append(card);
+    }
+  }
+
+  // Render owner-enabled Plugins
+  const pTitle = $('hub-plugins-title');
+  const pHost = $('hub-plugins-list');
+  const plugins = Array.isArray(m.plugins) ? m.plugins : [];
+  if (pTitle && pHost) {
+    pTitle.hidden = plugins.length === 0;
+    pHost.replaceChildren();
+    for (const p of plugins) {
+      const card = el('div', 'hub-item');
+      const top = el('div', 'hub-row');
+      top.append(el('strong', '', p.name), el('span', `hub-badge ${p.status === 'enabled' ? 'ok' : ''}`, String(p.status || '').replace('_', ' ')));
+      card.append(top);
+      if (p.description) card.append(el('div', 'hub-sub', p.description));
+      pHost.append(card);
+    }
+  }
 }
 
 /* ---------- Streaming Voice Output ---------- */
@@ -297,7 +509,8 @@ async function setExpanded(open, tab = state.tab) {
     requestAnimationFrame(() => {
       bubble.classList.remove('closing');
       bubble.hidden = false;
-      if (!state.alphaAvailable && !state.ignitionDismissed && !state.igniting) showIgnitionOverlay();
+      if (tab === 'ai' && !state.alphaAvailable && !state.ignitionDismissed && !state.igniting) showIgnitionOverlay();
+      else if (tab !== 'ai' && $('ignition-overlay') && !$('ignition-overlay').hidden && !state.igniting) dismissIgnitionOverlay(false);
       if (tab === 'notes') void refreshNotes();
       if (tab === 'ai' && $('ignition-overlay').hidden) setTimeout(() => { try { $('ai-input').focus(); } catch {} }, 80);
     });
@@ -463,6 +676,28 @@ document.querySelectorAll('.b-tab').forEach((b) => b.addEventListener('click', (
 $('btn-collapse').addEventListener('click', () => void setExpanded(false));
 $('btn-engine-start').addEventListener('click', () => void triggerEngineIgnition());
 $('btn-ign-skip').addEventListener('click', () => dismissIgnitionOverlay(true));
+if ($('btn-ign-hub')) $('btn-ign-hub').addEventListener('click', () => { dismissIgnitionOverlay(true); void setExpanded(true, 'alpha'); });
+if ($('btn-check-updates')) $('btn-check-updates').addEventListener('click', async () => {
+  if ($('hub-update-status')) $('hub-update-status').textContent = 'Checking updates…';
+  try { renderRemoteManifest(await api.request('updates.check')); }
+  catch (err) { if ($('hub-update-status')) $('hub-update-status').textContent = (err && err.message) || 'Check failed'; }
+});
+if ($('btn-locate-alpha')) $('btn-locate-alpha').addEventListener('click', async () => {
+  const dir = typeof api.pickFolder === 'function' ? await api.pickFolder() : null;
+  if (!dir) return;
+  const res = await api.request('alpha.setPackageDir', { dir });
+  if (res && res.alpha) updateRuntimeUi(res.alpha);
+  if (res && res.alpha && res.alpha.configured) {
+    state.ignitionDismissed = false;
+    showIgnitionOverlay();
+  }
+});
+if ($('hub-feed-form')) $('hub-feed-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const url = $('hub-feed-input').value.trim();
+  try { renderRemoteManifest(await api.request('updates.setFeedUrl', { url })); }
+  catch (err) { if ($('hub-update-status')) $('hub-update-status').textContent = (err && err.message) || 'Invalid URL'; }
+});
 $('btn-start-ai').addEventListener('click', () => showIgnitionOverlay());
 $('btn-speak-last').addEventListener('click', () => speakText(state.lastReply || 'Hi, I am PRIME.', true));
 $('btn-mic').addEventListener('click', () => void (state.listening ? stopVoice() : startVoice()));
@@ -484,6 +719,11 @@ api.onOpenTab(({ tab, voice }) => { void setExpanded(true, tab || 'ai'); if (voi
 api.onEvent((ev) => {
   if (!ev || !ev.name) return;
   if (ev.name === 'alpha.state') updateRuntimeUi(ev);
+  if (ev.name === 'remote.updated') renderRemoteManifest(ev);
+  if (ev.name === 'alpha.downloadProgress') {
+    const prog = $('hub-progress');
+    if (prog) { prog.hidden = false; prog.textContent = ev.message || 'Downloading…'; }
+  }
   if (ev.name === 'chat.token' && state.activeReqId && ev.requestId === state.activeReqId) {
     const chunk = String(ev.token || '');
     state.streamingText += chunk;
@@ -502,5 +742,6 @@ api.onEvent((ev) => {
   try {
     const st = await api.request('app.status');
     if (st && st.alpha) updateRuntimeUi(st.alpha);
+    if (st && st.remote) renderRemoteManifest(st.remote);
   } catch { /* ignore */ }
 })();
