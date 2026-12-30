@@ -13,7 +13,17 @@ This is the focused **Public v1.0** release — designed to stay fast, safe, and
 - **Offline Voice & Speech** — Push-to-talk via Windows speech recognition (`Ctrl+Shift+V`) and smooth sentence-streaming voice output.
 - **Allowlisted Windows Shortcuts** — Time, date, battery, volume, mute, media controls, and launching Chrome, Edge, Notepad, Calculator, Explorer, Paint, or Settings.
 
-## Running Locally (Development)
+## Easy Setup (No Node.js or npm Needed!)
+
+1. Download **`PRIME-Setup-1.0.0-x64.exe`** (`117.2 MB`) from the [GitHub Release v1.0.0](https://github.com/Primesrx/PRIME-Public-v1/releases/tag/v1.0.0) or the [PRIME website](https://primesrx.github.io/PRIME-Public-v1/).
+2. Double-click the installer — the Windows setup wizard shows live installation progress (`0–100%`) and creates Start Menu & Desktop shortcuts automatically.
+3. Verify checksum (optional, PowerShell):
+   ```powershell
+   Get-FileHash .\PRIME-Setup-1.0.0-x64.exe -Algorithm SHA256
+   ```
+   Expected SHA-256: `87AF015741440B29B776750E62DC68DA1F373547EC706CED793D1E6AF8C539BD`
+
+## Running Locally (Developers Only)
 
 Requires Node.js 20+ on Windows:
 

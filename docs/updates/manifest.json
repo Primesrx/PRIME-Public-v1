@@ -3,16 +3,16 @@
   "version": "1.0.0",
   "channel": "stable",
   "minSupportedVersion": "1.0.0",
-  "publishedAt": "2026-12-30T12:06:05.729Z",
+  "publishedAt": "2026-12-30T12:41:30.025Z",
   "releasedAt": "2026-12-30",
   "announcement": "",
   "announcementKind": "info",
   "maintenanceMode": false,
   "maintenanceMessage": "",
   "installer": {
-    "url": "",
-    "sha256": "",
-    "sizeLabel": "Windows x64 Installer"
+    "url": "https://github.com/Primesrx/PRIME-Public-v1/releases/download/v1.0.0/PRIME-Setup-1.0.0-x64.exe",
+    "sha256": "87af015741440b29b776750e62dc68da1f373547ec706ced793d1e6af8c539bd",
+    "sizeLabel": "117.2 MB · Windows x64 Setup"
   },
   "releaseNotes": "Initial PRIME v1.0 Public Release powered by PRIME Alpha Series. Monochrome UI, new transparent P logo, real audio-reactive RPM ignition, Alpha Hub updates, and remote feature control.",
   "branding": {

@@ -6,10 +6,10 @@
  */
 const DOWNLOAD_CONFIG = Object.freeze({
   version: 'v1.0.0',
-  sizeLabel: 'Windows x64 Installer',
-  downloadUrl: '', // Example: 'https://github.com/<you>/<repo>/releases/download/v1.0.0/PRIME-Setup-1.0.0-x64.exe'
-  releasePageUrl: '', // Example: 'https://github.com/<you>/<repo>/releases/tag/v1.0.0'
-  sha256: '', // Paste output of: Get-FileHash .\PRIME-Setup-1.0.0-x64.exe -Algorithm SHA256
+  sizeLabel: '117.2 MB · Windows x64 Setup',
+  downloadUrl: 'https://github.com/Primesrx/PRIME-Public-v1/releases/download/v1.0.0/PRIME-Setup-1.0.0-x64.exe',
+  releasePageUrl: 'https://github.com/Primesrx/PRIME-Public-v1/releases/tag/v1.0.0',
+  sha256: '87af015741440b29b776750e62dc68da1f373547ec706ced793d1e6af8c539bd',
   checksumCommand: 'Get-FileHash .\\PRIME-Setup-1.0.0-x64.exe -Algorithm SHA256'
 });
 

@@ -1,1 +1,1 @@
-7823679f3af1ee381a365e15e47332ced43c3290b0e25f6cd4f67f2a255a5e16  manifest.json
+f2fa58f82d2db13cd35b4b0cc3b7fe37ce93d6a924ec7fd318d6e86e575e1bc0  manifest.json
